@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>לוח זמנים Sonora - להעתקה ל-Word ו-Google Docs</title>
+    <style>
+        body {
+            font-family: Arial, 'Segoe UI', Tahoma, sans-serif;
+            margin: 40px;
+            background-color: #f7f9fc;
+            color: #222;
+            direction: rtl;
+        }
+        h1, h2 {
+            color: #1a1a2e;
+        }
+        .btn {
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            margin-bottom: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .btn:hover {
+            background-color: #1d4ed8;
+        }
+        .msg {
+            font-weight: bold;
+            color: #16a34a;
+            margin-right: 15px;
+            display: none;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            margin-bottom: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            border: 1px solid #d1d5db;
+            padding: 12px 14px;
+            text-align: right;
+            font-size: 14px;
+        }
+        th {
+            background-color: #1e293b;
+            color: white;
+            font-size: 15px;
+        }
+        tr:nth-child(even) {
+            background-color: #f8fafc;
+        }
+        .status-green {
+            background-color: #dcfce7;
+            color: #166534;
+            font-weight: bold;
+            text-align: center;
+        }
+        .status-orange {
+            background-color: #ffedd5;
+            color: #9a3412;
+            font-weight: bold;
+            text-align: center;
+        }
+        .status-yellow {
+            background-color: #fef9c3;
+            color: #854d0e;
+            font-weight: bold;
+            text-align: center;
+        }
+        .status-target {
+            background-color: #dbeafe;
+            color: #1e40af;
+            font-weight: bold;
+            text-align: center;
+        }
+        .instruction-box {
+            background: #e0f2fe;
+            border-right: 4px solid #0284c7;
+            padding: 14px 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            font-size: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>📅 לוח זמנים ומעקב התקדמות – פרויקט Sonora</h1>
+    <div class="instruction-box">
+        💡 <strong>איך להעתיק למסמך שלך?</strong><br>
+        פשוט לחץ על הכפתור הכחול <strong>"העתק טבלה זו"</strong>, ועבור ל-Google Docs או ל-Word ולחץ <strong>Ctrl+V</strong> (הדבק). הטבלה תודבק מעוצבת לחלוטין עם כל הצבעים והעמודות!
+    </div>
+
+    <h2>1. תכנית זמנים שבועית עד להגשת 80% (01.01.2027)</h2>
+    <button class="btn" onclick="copyTable('weekly-table', 'msg1')">📋 העתק טבלה שבועית זו</button>
+    <span id="msg1" class="msg">✓ הטבלה הועתקה ללוח בהצלחה! עבור ל-Word/Docs והדבק (Ctrl+V)</span>
+
+    <div id="weekly-table">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 60px; text-align: center;">שבוע</th>
+                    <th style="width: 110px;">תאריכים</th>
+                    <th>משימות שבועיות (Issues)</th>
+                    <th style="width: 70px; text-align: center;">שעות</th>
+                    <th style="width: 120px; text-align: center;">מצב / הערות</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">1</td>
+                    <td>11.10–17.10</td>
+                    <td>הקמת פרויקט Android Studio, חיבור ל-GitHub, בניית מחלקות המודל הבסיסיות (MusicItem, Song, Album, Artist).</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-green">סיימתי (ירוק)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">2</td>
+                    <td>18.10–24.10</td>
+                    <td>עיצוב 6 מסכי המערכת המלאים ב-Stitch/Figma, הגדרת פלטת צבעים, טיפוגרפיה ותפריט ניווט תחתון צף.</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-green">סיימתי (ירוק)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">3</td>
+                    <td>25.10–31.10</td>
+                    <td>הקמת מסד נתונים מקומי SQLite (מחלקת SonoraDatabaseHelper עם 9 טבלאות) ויצירת נתוני הדגמה (Seeding).</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-orange">עובד (כתום)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">4</td>
+                    <td>01.11–07.11</td>
+                    <td>מימוש שכבת הנתונים SonoraRepository, הפעלת Thread Pool ב-ExecutorService וחזרה ל-UI Thread עם Handler.</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">5</td>
+                    <td>08.11–14.11</td>
+                    <td><strong>מסך 1 (Home Feed):</strong> מימוש FeedFragment – קרוסלה אופקית Popular with Friends ופיד ביקורות עם לייקים חיים.</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">6</td>
+                    <td>15.11–21.11</td>
+                    <td><strong>מסך 3 (Search & Discover):</strong> שורת חיפוש, פילטרים (All/Tracks/Albums/Artists), מצעד שירים מובילים וכרטיסיות ז'אנרים.</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">7</td>
+                    <td>22.11–28.11</td>
+                    <td><strong>מסך 2 (Album Detail):</strong> עטיפת תקליט, היסטוגרמת התפלגות ציונים (1–5 כוכבים) ורשימת רצועות (Tracklist).</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">8</td>
+                    <td>29.11–05.12</td>
+                    <td><strong>מסך 4 (Track Dossier):</strong> פרטי שיר בודד, קישור לאלבום אב, דירוג אישי וביקורות ספציפיות לשיר.</td>
+                    <td style="text-align: center;">4</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">9</td>
+                    <td>06.12–12.12</td>
+                    <td><strong>מסך 5 (Log Music Modal):</strong> כפתור ה-FAB המרכזי – טוגל אלבום/שיר, בחירת כוכבים, סימון Relisten, ביקורת ותגיות.</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-yellow">המשימה המרכזית</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">10</td>
+                    <td>13.12–19.12</td>
+                    <td>שמירה בטרנזקציית SQLite (עדכון reviews ו-diary_entries במקביל) + ספר פרויקט (תרשים מחלקות UML).</td>
+                    <td style="text-align: center;">4</td>
+                    <td class="status-yellow">חנוכה – שבוע קל</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">11</td>
+                    <td>20.12–26.12</td>
+                    <td><strong>מסך 6 (Profile & Diary):</strong> כרטיס פרופיל, 4 קוביות מדדים, רשת Favorite 4 וציר זמן יומן האזנות כרונולוגי.</td>
+                    <td style="text-align: center;">5</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="text-align: center; font-weight: bold;">12</td>
+                    <td>27.12–01.01</td>
+                    <td>אינטגרציית Web API (שליפת שירים מ-iTunes), בדיקות קלט ומניעת קריסות (QA) + 3 שעות רזרבה.</td>
+                    <td style="text-align: center;">6</td>
+                    <td class="status-target">הגשת 80%! 🎯</td>
+                </tr>
+                <tr style="background-color: #f1f5f9; font-weight: bold;">
+                    <td colspan="3" style="text-align: left;">סה"כ שעות עבודה עד הגשת 80%:</td>
+                    <td style="text-align: center;">59</td>
+                    <td style="text-align: center;">(56 + 3 רזרבה)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2>2. טבלת אבני דרך ומעקב התקדמות (לפי דף המדריך)</h2>
+    <button class="btn" onclick="copyTable('milestone-table', 'msg2')">📋 העתק טבלת אבני דרך זו</button>
+    <span id="msg2" class="msg">✓ הטבלה הועתקה ללוח בהצלחה! עבור ל-Word/Docs והדבק (Ctrl+V)</span>
+
+    <div id="milestone-table">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width: 110px;">תאריך יעד</th>
+                    <th style="width: 180px;">משימה</th>
+                    <th>פירוט המימוש באפליקציית Sonora</th>
+                    <th style="width: 140px; text-align: center;">מצב וסטטוס</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td style="font-weight: bold;">15.10.2026</td>
+                    <td><strong>תכנון מסכים (Stitch / Figma)</strong></td>
+                    <td>6 מסכים מלאים מעוצבים בסגנון Letterboxd/Vinyl: Home Feed, Album Detail, Search, Track Dossier, Log Music, Profile & Diary.</td>
+                    <td class="status-green">סיימתי (ירוק)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">25.10.2026</td>
+                    <td><strong>תכנון UML ותרשימי זרימה</strong></td>
+                    <td>תרשים מחלקות מודל מלא (MusicItem, Song, Album, Artist, Review, DiaryEntry, User), תרשים ארכיטקטורת Repository ותרשים זרימת מסכים.</td>
+                    <td class="status-green">סיימתי (ירוק)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">05.11.2026</td>
+                    <td><strong>מחלקות לוגיות ובסיס נתונים</strong></td>
+                    <td>הקמת מחלקת SonoraDatabaseHelper (9 טבלאות SQLite) וניהול שאילתות וטרנזקציות ב-SonoraRepository ברקע (Threads).</td>
+                    <td class="status-orange">עובד (כתום)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">20.11.2026</td>
+                    <td><strong>מסכים בסיסיים ופיד (מסכים 1 ו-3)</strong></td>
+                    <td>מימוש FeedFragment (קרוסלת חברים אופקית + רשימת ביקורות) ו-DiscoverFragment (חיפוש, מצעד שבועי וז'אנרים).</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">05.12.2026</td>
+                    <td><strong>מסכי פרטי יצירה (מסכים 2 ו-4)</strong></td>
+                    <td>מימוש MusicDetailActivity (תקליט, גרף היסטוגרמה ו-Tracklist) ו-TrackDetailActivity (דוסייה שיר וקישור לאלבום).</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">15.12.2026</td>
+                    <td><strong>מנגנון תיעוד ויומן (מסך 5)</strong></td>
+                    <td>מימוש LogMusicActivity / דיאלוג מותאם – דירוג כוכבים, סימון האזנה חוזרת (Relisten) ושמירה מקבילה בטבלאות הביקורות והיומן ב-SQLite.</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">22.12.2026</td>
+                    <td><strong>מסך פרופיל אישי (מסך 6)</strong></td>
+                    <td>מימוש ProfileFragment – 4 קוביות סטטיסטיקה, הצגת רביעיית "Favorite 4" וציר זמן של יומן ההאזנות האישי.</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">27.12.2026</td>
+                    <td><strong>אינטגרציית Web API ובדיקות</strong></td>
+                    <td>שליפת אלבומים ושירים בזמן אמת מ-iTunes Search REST API (סעיף 6 במחוון), בדיקות תקינות קלטים ומניעת קריסות (QA).</td>
+                    <td class="status-yellow">בתכנון (צהוב)</td>
+                </tr>
+                <tr>
+                    <td style="font-weight: bold;">01.01.2027</td>
+                    <td><strong>הגשה ראשונית (80% עובד!)</strong></td>
+                    <td>אפליקציה פונקציונלית עובדת עם כל 6 המסכים וזרימת הנתונים + תיק פרויקט מוכן (ללא רפלקציה).</td>
+                    <td class="status-target">יעד הגשה 🎯</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        function copyTable(containerId, msgId) {
+            const container = document.getElementById(containerId);
+            const range = document.createRange();
+            range.selectNode(container);
+            window.getSelection().removeAllRanges();
+            window.getSelection().addRange(range);
+            
+            try {
+                const successful = document.execCommand('copy');
+                if (successful) {
+                    const msg = document.getElementById(msgId);
+                    msg.style.display = 'inline';
+                    setTimeout(() => { msg.style.display = 'none'; }, 4000);
+                } else {
+                    alert('לא הצלחנו להעתיק אוטומטית. סמן את הטבלה עם העכבר ולחץ Ctrl+C');
+                }
+            } catch (err) {
+                alert('שגיאה בהעתקה: ' + err);
+            }
+            window.getSelection().removeAllRanges();
+        }
+    </script>
+
+</body>
+</html>

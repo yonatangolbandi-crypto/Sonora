@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+  <path
+      android:pathData="M0,0h200v200h-200z"
+      android:fillColor="#1C1819" />
+  <!-- Pink Moon Orb -->
+  <path
+      android:pathData="M100,100m-55,0a55,55 0,1 0,110 0a55,55 0,1 0,-110 0"
+      android:fillColor="#E89BA7" />
+  <!-- Abstract shape / crater details -->
+  <path
+      android:pathData="M85,75a30,30 0,0,1 40,40a35,35 0,1,1 -40,-40"
+      android:fillColor="#D87B8C" />
+  <path
+      android:pathData="M110,130a15,15 0,1,0 20,-20a15,15 0,1,0 -20,20"
+      android:fillColor="#C66275" />
+</vector>

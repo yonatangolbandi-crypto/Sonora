@@ -10,13 +10,12 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="40dp">
+        android:paddingBottom="96dp">
 
-        <!-- Top Action Bar -->
+        <!-- Top 48 px Toolbar -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="56dp"
-            android:background="@color/bg_header"
+            android:layout_height="48dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp">
@@ -28,20 +27,19 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Back"
                 android:src="@drawable/ic_back"
-                app:tint="@color/text_primary" />
+                app:tint="@color/black" />
 
             <TextView
                 android:id="@+id/tvDetailHeaderTitle"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:ellipsize="end"
-                android:maxLines="1"
-                android:textColor="@color/text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold"
-                android:text="פרטי פריט" />
+                android:gravity="center"
+                android:letterSpacing="-0.04"
+                android:text="SONORA"
+                android:textColor="@color/black"
+                android:textSize="17sp"
+                android:textStyle="bold" />
 
             <ImageButton
                 android:id="@+id/btnDetailShare"
@@ -50,33 +48,44 @@
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:contentDescription="Share"
                 android:src="@drawable/ic_comment"
-                app:tint="@color/text_primary" />
+                app:tint="@color/black" />
+
+            <ImageButton
+                android:id="@+id/btnDetailBookmark"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Bookmark"
+                android:src="@drawable/ic_list"
+                app:tint="@color/black" />
         </LinearLayout>
 
-        <!-- Hero Section -->
+        <!-- Artwork & Title Section (y=88 baseline) -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:padding="20dp">
+            android:paddingHorizontal="20dp"
+            android:paddingTop="16dp"
+            android:paddingBottom="16dp">
 
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="160dp"
-                android:layout_height="160dp"
+                android:layout_width="204dp"
+                android:layout_height="204dp"
                 app:cardBackgroundColor="@color/bg_card"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="6dp"
-                app:strokeColor="@color/divider_color"
+                app:cardCornerRadius="4dp"
+                app:cardElevation="0dp"
+                app:strokeColor="@color/black"
                 app:strokeWidth="1dp">
 
                 <ImageView
                     android:id="@+id/imgDetailCover"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
+                    android:contentDescription="Album Artwork"
                     android:scaleType="centerCrop"
-                    android:src="@drawable/ic_album"
-                    android:contentDescription="Artwork" />
+                    android:src="@drawable/cover_pink_moon" />
             </com.google.android.material.card.MaterialCardView>
 
             <TextView
@@ -85,73 +94,184 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:textColor="@color/text_primary"
-                android:textSize="22sp"
-                android:textStyle="bold"
-                android:text="The Dark Side of the Moon" />
+                android:letterSpacing="-0.04"
+                android:lineSpacingExtra="6dp"
+                android:text="Pink Moon"
+                android:textColor="@color/black"
+                android:textSize="28sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tvDetailArtist"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="@color/color_primary"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                android:text="Pink Floyd" />
+                android:text="Nick Drake · 1972"
+                android:textColor="@color/text_secondary"
+                android:textSize="15sp" />
 
-            <TextView
-                android:id="@+id/tvDetailMeta"
+            <!-- Genre Chips -->
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:textColor="@color/text_muted"
-                android:textSize="13sp"
-                android:text="אלבום • 1973 • Progressive Rock" />
-
-            <!-- Action Buttons Row -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="18dp"
-                android:gravity="center"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal">
 
-                <Button
-                    android:id="@+id/btnRateAndReview"
-                    style="@style/SonoraPrimaryButton"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_weight="1"
-                    android:text="@string/rate_review" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:background="@drawable/bg_rounded_card"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:text="Folk"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
 
-                <Button
-                    android:id="@+id/btnPlayTrackPreview"
-                    style="@style/SonoraOutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="48dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_weight="1"
-                    android:text="השמעה מוקדמת ▶" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="28dp"
+                    android:layout_marginStart="8dp"
+                    android:background="@drawable/bg_rounded_card"
+                    android:gravity="center"
+                    android:paddingHorizontal="14dp"
+                    android:text="Singer-songwriter"
+                    android:textColor="@color/black"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
+        </LinearLayout>
+
+        <!-- Community Rating Card (372 x 56 at y=402) -->
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:layout_marginHorizontal="20dp"
+            app:cardBackgroundColor="@color/bg_card"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/black"
+            app:strokeWidth="1dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <TextView
+                    android:id="@+id/tvAverageRatingBig"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="4.2 / 5"
+                    android:textColor="@color/black"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Community rating"
+                        android:textColor="@color/black"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvTotalRatingsCount"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="12.8k ratings"
+                        android:textColor="@color/text_muted"
+                        android:textSize="11sp" />
+                </LinearLayout>
+
+                <!-- 5-bar distribution mini chart -->
+                <LinearLayout
+                    android:layout_width="50dp"
+                    android:layout_height="32dp"
+                    android:gravity="bottom|center_horizontal"
+                    android:orientation="horizontal">
+
+                    <View android:layout_width="6dp" android:layout_height="8dp" android:background="@color/black" />
+                    <View android:layout_width="6dp" android:layout_height="14dp" android:layout_marginStart="3dp" android:background="@color/black" />
+                    <View android:layout_width="6dp" android:layout_height="22dp" android:layout_marginStart="3dp" android:background="@color/black" />
+                    <View android:layout_width="6dp" android:layout_height="30dp" android:layout_marginStart="3dp" android:background="@color/black" />
+                    <View android:layout_width="6dp" android:layout_height="26dp" android:layout_marginStart="3dp" android:background="@color/black" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Action Buttons 2x2 Grid (182 x 32 black pills) -->
+        <GridLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="12dp"
+            android:columnCount="2"
+            android:rowCount="2">
+
+            <Button
+                android:id="@+id/btnRateAndReview"
+                style="@style/SonoraPrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:layout_marginEnd="6dp"
+                android:text="✍️ Log / Review"
+                android:textSize="12sp" />
 
             <Button
                 android:id="@+id/btnAddToList"
-                style="@style/SonoraOutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="44dp"
-                android:layout_marginTop="10dp"
-                android:text="📋 הוסף לרשימת מוזיקה" />
-        </LinearLayout>
+                style="@style/SonoraPrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="6dp"
+                android:text="📋 Add to List"
+                android:textSize="12sp" />
 
-        <!-- Rating & Community Stats Card -->
+            <Button
+                android:id="@+id/btnMarkListened"
+                style="@style/SonoraPrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:layout_marginTop="8dp"
+                android:layout_marginEnd="6dp"
+                android:text="✓ Mark Listened"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/btnShareAlbum"
+                style="@style/SonoraPrimaryButton"
+                android:layout_width="0dp"
+                android:layout_height="40dp"
+                android:layout_columnWeight="1"
+                android:layout_marginStart="6dp"
+                android:layout_marginTop="8dp"
+                android:text="↗ Share"
+                android:textSize="12sp" />
+        </GridLayout>
+
+        <!-- Tracklist Card (y=552, 372 x 128) -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardTracklist"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
+            android:layout_marginHorizontal="20dp"
+            android:layout_marginTop="16dp"
             app:cardBackgroundColor="@color/bg_card"
-            app:cardCornerRadius="14dp"
-            app:strokeColor="@color/divider_color"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="@color/black"
             app:strokeWidth="1dp">
 
             <LinearLayout
@@ -160,149 +280,76 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:textColor="@color/text_primary"
-                    android:textSize="16sp"
-                    android:textStyle="bold"
-                    android:text="דירוג קהילתי" />
-
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
                     android:gravity="center_vertical"
                     android:orientation="horizontal">
 
-                    <LinearLayout
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tracklist"
+                        android:textColor="@color/black"
+                        android:textSize="16sp"
+                        android:textStyle="bold" />
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:id="@+id/tvAverageRatingBig"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/color_star"
-                            android:textSize="36sp"
-                            android:textStyle="bold"
-                            android:text="4.9" />
-
-                        <TextView
-                            android:id="@+id/tvRatingStars"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:textColor="@color/color_star"
-                            android:textSize="14sp"
-                            android:text="★★★★★" />
-
-                        <TextView
-                            android:id="@+id/tvTotalRatingsCount"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:textColor="@color/text_muted"
-                            android:textSize="11sp"
-                            android:text="1,420 דירוגים" />
-                    </LinearLayout>
-
-                    <!-- Rating Distribution Histogram (5 levels) -->
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="24dp"
-                        android:orientation="vertical">
-
-                        <!-- 5 Stars Bar -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="20dp"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_muted"
-                                android:textSize="11sp"
-                                android:text="5★" />
-
-                            <ProgressBar
-                                android:id="@+id/bar5Star"
-                                style="?android:attr/progressBarStyleHorizontal"
-                                android:layout_width="match_parent"
-                                android:layout_height="8dp"
-                                android:max="100"
-                                android:progress="85"
-                                android:progressTint="@color/color_star" />
-                        </LinearLayout>
-
-                        <!-- 4 Stars Bar -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="20dp"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_muted"
-                                android:textSize="11sp"
-                                android:text="4★" />
-
-                            <ProgressBar
-                                android:id="@+id/bar4Star"
-                                style="?android:attr/progressBarStyleHorizontal"
-                                android:layout_width="match_parent"
-                                android:layout_height="8dp"
-                                android:max="100"
-                                android:progress="12"
-                                android:progressTint="@color/color_star" />
-                        </LinearLayout>
-
-                        <!-- 3 Stars Bar -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:gravity="center_vertical"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="20dp"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/text_muted"
-                                android:textSize="11sp"
-                                android:text="3★" />
-
-                            <ProgressBar
-                                android:id="@+id/bar3Star"
-                                style="?android:attr/progressBarStyleHorizontal"
-                                android:layout_width="match_parent"
-                                android:layout_height="8dp"
-                                android:max="100"
-                                android:progress="3"
-                                android:progressTint="@color/color_star" />
-                        </LinearLayout>
-                    </LinearLayout>
+                        android:text="11 tracks · 28 min"
+                        android:textColor="@color/text_muted"
+                        android:textSize="12sp" />
                 </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/rvTracklist"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:nestedScrollingEnabled="false" />
+
+                <TextView
+                    android:id="@+id/btnSeeAllTracks"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:text="See all 11 tracks ▾"
+                    android:textColor="@color/black"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Community Reviews Section -->
-        <TextView
+        <!-- Popular Reviews Section (y=694) -->
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
-            android:paddingHorizontal="16dp"
-            android:textColor="@color/text_primary"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:text="@string/community_reviews" />
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:letterSpacing="-0.03"
+                android:text="Popular Reviews"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="See all →"
+                android:textColor="@color/black"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+        </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvItemReviews"

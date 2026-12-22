@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="164dp"
+    android:height="164dp"
+    android:viewportWidth="164"
+    android:viewportHeight="164">
+  <!-- Vinyl Black Base -->
+  <path
+      android:pathData="M82,82m-82,0a82,82 0,1 0,164 0a82,82 0,1 0,-164 0"
+      android:fillColor="#111111" />
+  <!-- Concentric Grooves -->
+  <path
+      android:pathData="M82,82m-72,0a72,72 0,1 0,144 0a72,72 0,1 0,-144 0"
+      android:strokeColor="#252525"
+      android:strokeWidth="1.5" />
+  <path
+      android:pathData="M82,82m-60,0a60,60 0,1 0,120 0a60,60 0,1 0,-120 0"
+      android:strokeColor="#222222"
+      android:strokeWidth="1.5" />
+  <path
+      android:pathData="M82,82m-48,0a48,48 0,1 0,96 0a48,48 0,1 0,-96 0"
+      android:strokeColor="#282828"
+      android:strokeWidth="1.5" />
+  <path
+      android:pathData="M82,82m-36,0a36,36 0,1 0,72 0a36,36 0,1 0,-72 0"
+      android:strokeColor="#333333"
+      android:strokeWidth="1.5" />
+  <!-- Center Label & Hole -->
+  <path
+      android:pathData="M82,82m-26,0a26,26 0,1 0,52 0a26,26 0,1 0,-52 0"
+      android:fillColor="#E0C3A5" />
+  <path
+      android:pathData="M82,82m-8,0a8,8 0,1 0,16 0a8,8 0,1 0,-16 0"
+      android:fillColor="#FCF0DA" />
+</vector>

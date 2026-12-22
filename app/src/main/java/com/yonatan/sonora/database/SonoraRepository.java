@@ -7,6 +7,7 @@ import android.database.sqlite.SQLiteDatabase;
 import android.os.Handler;
 import android.os.Looper;
 
+import com.yonatan.sonora.R;
 import com.yonatan.sonora.models.Album;
 import com.yonatan.sonora.models.Artist;
 import com.yonatan.sonora.models.Comment;
@@ -14,6 +15,7 @@ import com.yonatan.sonora.models.DiaryEntry;
 import com.yonatan.sonora.models.MusicItem;
 import com.yonatan.sonora.models.MusicList;
 import com.yonatan.sonora.models.NotificationItem;
+import com.yonatan.sonora.models.PopularFriendItem;
 import com.yonatan.sonora.models.Review;
 import com.yonatan.sonora.models.Song;
 import com.yonatan.sonora.models.User;
@@ -270,6 +272,107 @@ public class SonoraRepository {
                 }
                 cursor.close();
             }
+            mainHandler.post(() -> callback.onComplete(list));
+        });
+    }
+
+    public void getPopularWithFriends(String currentUserId, RepositoryCallback<List<PopularFriendItem>> callback) {
+        executor.execute(() -> {
+            SQLiteDatabase db = dbHelper.getReadableDatabase();
+            List<PopularFriendItem> list = new ArrayList<>();
+            String sql = "SELECT r.*, " +
+                    "m.id AS m_id, m.title AS m_title, m.artist AS m_artist, m.cover_url AS m_cover, " +
+                    "m.release_year AS m_year, m.genre AS m_genre, m.average_rating AS m_avg, m.ratings_count AS m_count, " +
+                    "m.preview_url AS m_preview, m.extra_info_1 AS m_extra1, m.extra_info_2 AS m_extra2, " +
+                    "(f.followed_user_id IS NOT NULL) AS is_followed " +
+                    "FROM " + SonoraDatabaseHelper.TABLE_REVIEWS + " r " +
+                    "JOIN " + SonoraDatabaseHelper.TABLE_MUSIC_ITEMS + " m ON r.music_item_id = m.id " +
+                    "LEFT JOIN " + SonoraDatabaseHelper.TABLE_FOLLOWS + " f " +
+                    "ON r.user_id = f.followed_user_id AND f.follower_user_id = ? " +
+                    "WHERE m.item_type = 'album' " +
+                    "GROUP BY r.music_item_id " +
+                    "ORDER BY is_followed DESC, r.rating DESC, r.timestamp DESC LIMIT 15";
+
+            Cursor cursor = db.rawQuery(sql, new String[]{currentUserId != null ? currentUserId : ""});
+            if (cursor != null) {
+                while (cursor.moveToNext()) {
+                    Review rev = cursorToReview(cursor);
+
+                    int trackCount = 0;
+                    String extra2 = cursor.getString(cursor.getColumnIndexOrThrow("m_extra2"));
+                    try {
+                        if (extra2 != null) trackCount = Integer.parseInt(extra2);
+                    } catch (Exception ignored) {}
+
+                    Album album = new Album(
+                            cursor.getString(cursor.getColumnIndexOrThrow("m_id")),
+                            cursor.getString(cursor.getColumnIndexOrThrow("m_title")),
+                            cursor.getString(cursor.getColumnIndexOrThrow("m_artist")),
+                            cursor.getString(cursor.getColumnIndexOrThrow("m_cover")),
+                            cursor.getInt(cursor.getColumnIndexOrThrow("m_year")),
+                            cursor.getString(cursor.getColumnIndexOrThrow("m_genre")),
+                            cursor.getDouble(cursor.getColumnIndexOrThrow("m_avg")),
+                            cursor.getInt(cursor.getColumnIndexOrThrow("m_count")),
+                            trackCount,
+                            cursor.getString(cursor.getColumnIndexOrThrow("m_extra1"))
+                    );
+                    album.setPreviewUrl(cursor.getString(cursor.getColumnIndexOrThrow("m_preview")));
+
+                    int sampleCover = 0;
+                    int sampleAvatar = 0;
+                    if (list.size() == 0) {
+                        sampleCover = R.drawable.popular_sample_0;
+                        sampleAvatar = R.drawable.popular_sample_1;
+                    } else if (list.size() == 1) {
+                        sampleCover = R.drawable.popular_sample_2;
+                        sampleAvatar = R.drawable.popular_sample_3;
+                    } else if (list.size() == 2) {
+                        sampleCover = R.drawable.popular_sample_4;
+                        sampleAvatar = R.drawable.popular_sample_5;
+                    }
+
+                    PopularFriendItem item = new PopularFriendItem(
+                            album,
+                            rev.getUserId(),
+                            rev.getUsername(),
+                            rev.getUserAvatar(),
+                            rev.getRating(),
+                            rev.getId(),
+                            rev.getReviewText(),
+                            sampleCover,
+                            sampleAvatar
+                    );
+                    list.add(item);
+                }
+                cursor.close();
+            }
+
+            if (list.isEmpty()) {
+                // Fallback: If no reviews exist yet, synthesize items from top albums
+                Cursor albumCursor = db.rawQuery(
+                        "SELECT * FROM " + SonoraDatabaseHelper.TABLE_MUSIC_ITEMS +
+                                " WHERE item_type = 'album' ORDER BY average_rating DESC LIMIT 6",
+                        null
+                );
+                if (albumCursor != null) {
+                    int i = 0;
+                    while (albumCursor.moveToNext()) {
+                        MusicItem mi = cursorToMusicItem(albumCursor);
+                        String friendName = (i % 2 == 0) ? "Maya_Music" : "Dan_Groove";
+                        String friendId = (i % 2 == 0) ? "user_maya" : "user_dan";
+                        String friendAvatar = (i % 2 == 0)
+                                ? "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200"
+                                : "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200";
+                        double rating = (i == 1) ? 4.5 : 5.0;
+                        int sCover = (i == 0) ? R.drawable.popular_sample_0 : (i == 1 ? R.drawable.popular_sample_2 : (i == 2 ? R.drawable.popular_sample_4 : 0));
+                        int sAvatar = (i == 0) ? R.drawable.popular_sample_1 : (i == 1 ? R.drawable.popular_sample_3 : (i == 2 ? R.drawable.popular_sample_5 : 0));
+                        list.add(new PopularFriendItem(mi, friendId, friendName, friendAvatar, rating, "", "", sCover, sAvatar));
+                        i++;
+                    }
+                    albumCursor.close();
+                }
+            }
+
             mainHandler.post(() -> callback.onComplete(list));
         });
     }

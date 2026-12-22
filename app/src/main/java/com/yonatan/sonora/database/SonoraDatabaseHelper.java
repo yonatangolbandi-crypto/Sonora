@@ -314,6 +314,27 @@ public class SonoraDatabaseHelper extends SQLiteOpenHelper {
                 5.0, "מורכבות מוזיקלית ברמה של מיילס דייוויס משולבת עם טקסטים חברתיים חדים ונוקבים. אחד מאלבומי העשור.",
                 now - 86400000L * 1, 24, 5);
 
+        insertReviewRaw(db, "rev_4", "user_dan", "Dan_Groove",
+                "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200",
+                "alb_abbey_road", "album", "Abbey Road", "The Beatles",
+                "https://upload.wikimedia.org/wikipedia/en/4/42/Beatles_-_Abbey_Road.jpg",
+                4.5, "הצד השני הוא מהרגעים הגדולים בהיסטוריה של מוזיקת הפופ והרוק.",
+                now - 86400000L * 2, 16, 2);
+
+        insertReviewRaw(db, "rev_5", "user_maya", "Maya_Music",
+                "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200",
+                "alb_ram", "album", "Random Access Memories", "Daft Punk",
+                "https://upload.wikimedia.org/wikipedia/en/a/a7/Random_Access_Memories.jpg",
+                5.0, "הפקה מושלמת עד לפרט האחרון. כל צליל נשמע חי, חם ומרגש.",
+                now - 86400000L * 3, 29, 4);
+
+        insertReviewRaw(db, "rev_6", "user_dan", "Dan_Groove",
+                "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=200",
+                "alb_rumours", "album", "Rumours", "Fleetwood Mac",
+                "https://upload.wikimedia.org/wikipedia/en/f/fb/FMacRumours.PNG",
+                4.5, "הרמוניות ווקאליות בלתי נשכחות. אלבום פופ-רוק מושלם.",
+                now - 86400000L * 5, 21, 3);
+
         // --- 6. יומן מוזיקה למשתמש הדגמה (Diary) ---
         insertDiaryRaw(db, "diary_1", "user_demo", "alb_dark_side", "album",
                 "The Dark Side of the Moon", "Pink Floyd",

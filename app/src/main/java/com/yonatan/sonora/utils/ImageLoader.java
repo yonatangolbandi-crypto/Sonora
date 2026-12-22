@@ -69,7 +69,28 @@ public class ImageLoader {
             return;
         }
 
-        // בדיקה במטמון המהיר (RAM Cache)
+        // Local resource shortcuts
+        if (url.contains("pink_moon") || url.contains("PinkMoon")) {
+            imageView.setImageResource(R.drawable.cover_pink_moon);
+            return;
+        } else if (url.contains("blue") || url.contains("JoniMitchellBlue")) {
+            imageView.setImageResource(R.drawable.cover_blue);
+            return;
+        } else if (url.contains("blond") || url.contains("Blonde")) {
+            imageView.setImageResource(R.drawable.cover_blond);
+            return;
+        } else if (url.contains("flower_boy") || url.contains("Flower_Boy")) {
+            imageView.setImageResource(R.drawable.cover_flower_boy);
+            return;
+        } else if (url.contains("maya") || url.contains("avatar_maya")) {
+            imageView.setImageResource(R.drawable.avatar_maya);
+            return;
+        } else if (url.contains("leo") || url.contains("avatar_leo")) {
+            imageView.setImageResource(R.drawable.avatar_leo);
+            return;
+        }
+
+        // Check RAM cache
         Bitmap cached = memoryCache.get(url);
         if (cached != null) {
             imageView.setImageBitmap(cached);
@@ -87,7 +108,6 @@ public class ImageLoader {
             if (downloaded != null) {
                 memoryCache.put(url, downloaded);
                 mainHandler.post(() -> {
-                    // בדיקה שה-ImageView לא מוחדזר לפריט אחר ב-RecyclerView
                     if (url.equals(imageView.getTag())) {
                         imageView.setImageBitmap(downloaded);
                         AlphaAnimation fadeIn = new AlphaAnimation(0.4f, 1.0f);

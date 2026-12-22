@@ -10,58 +10,99 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:paddingBottom="24dp">
+        android:paddingBottom="96dp">
 
-        <!-- Section: Trending Albums Header -->
+        <!-- Top Brand Header (60 px) -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="60dp"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="16dp"
-            android:paddingTop="16dp"
-            android:paddingBottom="8dp">
+            android:paddingHorizontal="20dp">
 
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:textColor="@color/text_primary"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:text="🔥 פופולרי בקהילה" />
+                android:letterSpacing="-0.04"
+                android:text="SONORA"
+                android:textColor="@color/black"
+                android:textSize="29sp"
+                android:textStyle="bold" />
 
-            <TextView
-                android:id="@+id/btnRefreshFeed"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:padding="6dp"
-                android:textColor="@color/color_primary"
-                android:textSize="13sp"
-                android:text="רענן ↻" />
+            <FrameLayout
+                android:id="@+id/btnFeedNotifications"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:padding="8dp">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:contentDescription="Notifications"
+                    android:src="@drawable/ic_bell"
+                    app:tint="@color/black" />
+
+                <View
+                    android:layout_width="8dp"
+                    android:layout_height="8dp"
+                    android:layout_gravity="top|end"
+                    android:background="@drawable/bg_badge_ai" />
+            </FrameLayout>
         </LinearLayout>
 
-        <!-- Horizontal Trending RecyclerView -->
+        <!-- Section: Popular with Friends -->
+        <LinearLayout
+            android:id="@+id/layoutPopularWithFriendsHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="20dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:letterSpacing="-0.03"
+                android:text="Popular with Friends"
+                android:textColor="@color/black"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:contentDescription="See all"
+                android:src="@drawable/ic_arrow_right"
+                app:tint="@color/black" />
+        </LinearLayout>
+
+        <!-- Horizontal Popular with Friends RecyclerView -->
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvTrendingHorizontal"
+            android:id="@+id/rvPopularWithFriends"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipToPadding="false"
             android:orientation="horizontal"
-            android:paddingHorizontal="10dp" />
+            android:paddingStart="20dp"
+            android:paddingEnd="4dp" />
 
-        <!-- Section: Social Activity Feed Header -->
+        <!-- Section: Recent Activity & Reviews -->
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            android:paddingHorizontal="16dp"
-            android:paddingBottom="8dp"
-            android:textColor="@color/text_primary"
-            android:textSize="17sp"
-            android:textStyle="bold"
-            android:text="📰 פעילות חברים וביקורות אחרונות" />
+            android:layout_marginTop="24dp"
+            android:letterSpacing="-0.03"
+            android:paddingHorizontal="20dp"
+            android:paddingBottom="10dp"
+            android:text="Recent Activity &amp; Reviews"
+            android:textColor="@color/black"
+            android:textSize="20sp"
+            android:textStyle="bold" />
 
         <!-- Empty State -->
         <TextView
@@ -70,9 +111,9 @@
             android:layout_height="wrap_content"
             android:layout_margin="24dp"
             android:gravity="center"
+            android:text="@string/empty_feed"
             android:textColor="@color/text_muted"
             android:textSize="14sp"
-            android:text="@string/empty_feed"
             android:visibility="gone" />
 
         <!-- Vertical Feed RecyclerView -->

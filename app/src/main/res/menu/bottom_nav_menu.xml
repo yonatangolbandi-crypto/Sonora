@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
-        android:id="@+id/nav_feed"
+        android:id="@+id/nav_home"
         android:icon="@drawable/ic_feed"
-        android:title="@string/nav_feed" />
+        android:title="Home" />
 
     <item
-        android:id="@+id/nav_discover"
+        android:id="@+id/nav_search"
         android:icon="@drawable/ic_search"
-        android:title="@string/nav_discover" />
+        android:title="Search" />
 
     <item
-        android:id="@+id/nav_ai"
-        android:icon="@drawable/ic_ai"
-        android:title="@string/nav_ai" />
+        android:id="@+id/nav_log"
+        android:icon="@drawable/ic_add_circle"
+        android:title="Log" />
 
     <item
-        android:id="@+id/nav_diary"
-        android:icon="@drawable/ic_diary"
-        android:title="@string/nav_diary" />
+        android:id="@+id/nav_activity"
+        android:icon="@drawable/ic_activity"
+        android:title="Activity" />
 
     <item
         android:id="@+id/nav_profile"
         android:icon="@drawable/ic_profile"
-        android:title="@string/nav_profile" />
+        android:title="Profile" />
 </menu>

@@ -1,47 +1,51 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Dark Letterboxd Inspired Palette -->
-    <color name="bg_main">#14181C</color>
-    <color name="bg_card">#1E252D</color>
-    <color name="bg_card_elevated">#27313B</color>
-    <color name="bg_card_hover">#323E4B</color>
-    <color name="bg_bottom_nav">#12161A</color>
-    <color name="bg_header">#171D22</color>
+    <!-- Minimalist High-Contrast Editorial Palette (Sonora Cream & Black) -->
+    <color name="bg_main">#FCF0DA</color> <!-- Cream background -->
+    <color name="bg_card">#FFFFFF</color> <!-- Pure White cards -->
+    <color name="bg_card_elevated">#FFFFFF</color>
+    <color name="bg_card_hover">#F5EAD3</color>
+    <color name="bg_bottom_nav">#FCF0DA</color>
+    <color name="bg_header">#FCF0DA</color>
 
     <!-- Accent Colors -->
-    <color name="color_primary">#00E054</color>
-    <color name="color_primary_variant">#00B342</color>
-    <color name="color_primary_soft">#1A00E054</color>
+    <color name="color_primary">#000000</color> <!-- Pure Black primary text, borders, active states -->
+    <color name="color_primary_variant">#1A1A1A</color>
+    <color name="color_primary_soft">#15000000</color>
     
-    <!-- Star Rating Orange -->
-    <color name="color_star">#FF8000</color>
-    <color name="color_star_inactive">#4B5A69</color>
+    <!-- Star Rating (Pure Black matching editorial design) -->
+    <color name="color_star">#000000</color>
+    <color name="color_star_inactive">#CCCCCC</color>
     
-    <!-- AI Purple / Electric Violet -->
-    <color name="color_ai_accent">#9D4EDD</color>
-    <color name="color_ai_glow">#C77DFF</color>
-    <color name="color_ai_card">#241B35</color>
-    <color name="color_ai_badge">#3E2468</color>
+    <!-- Mood Tag & Accent colors -->
+    <color name="tag_bg">#F2E5CC</color>
+    <color name="tag_text">#000000</color>
+    <color name="tag_selected_bg">#000000</color>
+    <color name="tag_selected_text">#FCF0DA</color>
+    <color name="color_ai_accent">#000000</color>
+    <color name="color_ai_glow">#000000</color>
+    <color name="color_ai_card">#FFFFFF</color>
+    <color name="color_ai_badge">#FCF0DA</color>
 
     <!-- Like / Heart Red -->
-    <color name="color_heart">#FF4B72</color>
-    <color name="color_heart_soft">#20FF4B72</color>
+    <color name="color_heart">#E63946</color>
+    <color name="color_heart_soft">#20E63946</color>
 
-    <!-- Typography -->
-    <color name="text_primary">#FFFFFF</color>
-    <color name="text_secondary">#9AB0C2</color>
-    <color name="text_muted">#637583</color>
-    <color name="text_dark">#14181C</color>
+    <!-- Typography (Pure Black primary text) -->
+    <color name="text_primary">#000000</color>
+    <color name="text_secondary">#333333</color>
+    <color name="text_muted">#666666</color>
+    <color name="text_dark">#000000</color>
 
-    <!-- Borders & Dividers -->
-    <color name="divider_color">#2C3642</color>
-    <color name="border_subtle">#232B34</color>
+    <!-- Borders & Dividers (1px #000000 strokes) -->
+    <color name="divider_color">#000000</color>
+    <color name="border_subtle">#000000</color>
 
     <!-- Status Colors -->
-    <color name="success">#00E054</color>
-    <color name="error">#FF453A</color>
-    <color name="warning">#FFD60A</color>
-    <color name="info">#30D158</color>
+    <color name="success">#2A9D8F</color>
+    <color name="error">#E63946</color>
+    <color name="warning">#E76F51</color>
+    <color name="info">#264653</color>
 
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>

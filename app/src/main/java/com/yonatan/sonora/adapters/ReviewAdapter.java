@@ -79,6 +79,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewView
         private final TextView tvTargetTitle;
         private final TextView tvTargetArtist;
         private final TextView tvReviewContent;
+        private final TextView tvMoodTags;
         private final LinearLayout btnLike;
         private final ImageView imgLikeIcon;
         private final TextView tvLikesCount;
@@ -96,6 +97,7 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewView
             tvTargetTitle = itemView.findViewById(R.id.tvTargetTitle);
             tvTargetArtist = itemView.findViewById(R.id.tvTargetArtist);
             tvReviewContent = itemView.findViewById(R.id.tvReviewContent);
+            tvMoodTags = itemView.findViewById(R.id.tvMoodTags);
             btnLike = itemView.findViewById(R.id.btnLikeReview);
             imgLikeIcon = itemView.findViewById(R.id.imgLikeIcon);
             tvLikesCount = itemView.findViewById(R.id.tvLikesCount);
@@ -152,6 +154,15 @@ public class ReviewAdapter extends RecyclerView.Adapter<ReviewAdapter.ReviewView
             tvTargetTitle.setText(review.getItemTitle());
             tvTargetArtist.setText(review.getItemArtist());
             tvReviewContent.setText(review.getReviewText());
+
+            if (tvMoodTags != null) {
+                if (review.getReviewText() != null && review.getReviewText().contains("#")) {
+                    // Extract hashtag tags or show tags
+                    tvMoodTags.setVisibility(View.VISIBLE);
+                } else {
+                    tvMoodTags.setVisibility(View.GONE);
+                }
+            }
 
             tvLikesCount.setText(String.valueOf(review.getLikesCount()));
             tvCommentsCount.setText(String.valueOf(review.getCommentsCount()));

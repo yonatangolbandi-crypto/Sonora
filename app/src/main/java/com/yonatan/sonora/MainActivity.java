@@ -6,13 +6,14 @@ import android.view.View;
 import android.widget.FrameLayout;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.bottomnavigation.BottomNavigationView;
+import com.yonatan.sonora.activities.LogReviewActivity;
 import com.yonatan.sonora.activities.NotificationsActivity;
 import com.yonatan.sonora.database.SonoraRepository;
-import com.yonatan.sonora.fragments.AIRecommendationsFragment;
-import com.yonatan.sonora.fragments.DiaryFragment;
 import com.yonatan.sonora.fragments.DiscoverFragment;
 import com.yonatan.sonora.fragments.FeedFragment;
 import com.yonatan.sonora.fragments.ProfileFragment;
@@ -20,14 +21,8 @@ import com.yonatan.sonora.services.SonoraSyncService;
 import com.yonatan.sonora.utils.SessionManager;
 
 /**
- * הפעילות המרכזית (Main Activity) של אפליקציית SONORA.
- * מארחת את ה-{@link BottomNavigationView} ומנהלת את הניווט בין 5 הפרגמנטים:
- * פיד (Feed), גילוי (Discover), המלצות בינה מלאכותית (AI), יומן (Diary) ופרופיל (Profile).
- *
- * מדגימה עמידה בדרישות הבגרות: אבני יסוד Activity/Intent, שימוש ב-Fragments,
- * הפעלת שירות רקע {@link SonoraSyncService} וניהול מרכז התראות.
- *
- * Main container activity with bottom navigation bar and fragment manager.
+ * Main activity managing bottom navigation bar with 5 destinations:
+ * Home (Screen 1), Search (Screen 6), Log (Screen 3), Activity, and Profile (Screen 4).
  */
 public class MainActivity extends AppCompatActivity {
 
@@ -35,18 +30,26 @@ public class MainActivity extends AppCompatActivity {
     private FrameLayout btnNotifications;
     private View badgeNotificationDot;
 
-    private final Fragment feedFragment = new FeedFragment();
-    private final Fragment discoverFragment = new DiscoverFragment();
-    private final Fragment aiFragment = new AIRecommendationsFragment();
-    private final Fragment diaryFragment = new DiaryFragment();
-    private final Fragment profileFragment = new ProfileFragment();
+    private final FeedFragment homeFragment = new FeedFragment();
+    private final DiscoverFragment searchFragment = new DiscoverFragment();
+    private final ProfileFragment profileFragment = new ProfileFragment();
 
-    private Fragment activeFragment = feedFragment;
+    private Fragment activeFragment = homeFragment;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
+
+        View mainView = findViewById(R.id.main);
+        if (mainView != null) {
+            ViewCompat.setOnApplyWindowInsetsListener(mainView, (v, insets) -> {
+                int statusBarHeight = insets.getInsets(WindowInsetsCompat.Type.statusBars()).top;
+                int navBarHeight = insets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
+                v.setPadding(0, statusBarHeight, 0, 0);
+                return insets;
+            });
+        }
 
         initViews();
         setupNavigation();
@@ -58,35 +61,36 @@ public class MainActivity extends AppCompatActivity {
         btnNotifications = findViewById(R.id.btnNotifications);
         badgeNotificationDot = findViewById(R.id.badgeNotificationDot);
 
-        btnNotifications.setOnClickListener(v -> {
-            Intent intent = new Intent(MainActivity.this, NotificationsActivity.class);
-            startActivity(intent);
-        });
+        if (btnNotifications != null) {
+            btnNotifications.setOnClickListener(v -> {
+                Intent intent = new Intent(MainActivity.this, NotificationsActivity.class);
+                startActivity(intent);
+            });
+        }
     }
 
     private void setupNavigation() {
-        // טעינת פרגמנט ראשוני
         getSupportFragmentManager().beginTransaction()
                 .add(R.id.fragment_container, profileFragment, "profile").hide(profileFragment)
-                .add(R.id.fragment_container, diaryFragment, "diary").hide(diaryFragment)
-                .add(R.id.fragment_container, aiFragment, "ai").hide(aiFragment)
-                .add(R.id.fragment_container, discoverFragment, "discover").hide(discoverFragment)
-                .add(R.id.fragment_container, feedFragment, "feed")
+                .add(R.id.fragment_container, searchFragment, "search").hide(searchFragment)
+                .add(R.id.fragment_container, homeFragment, "home")
                 .commit();
 
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
-            if (id == R.id.nav_feed) {
-                switchFragment(feedFragment);
+            if (id == R.id.nav_home) {
+                switchFragment(homeFragment);
+                homeFragment.loadData();
                 return true;
-            } else if (id == R.id.nav_discover) {
-                switchFragment(discoverFragment);
+            } else if (id == R.id.nav_search) {
+                switchFragment(searchFragment);
                 return true;
-            } else if (id == R.id.nav_ai) {
-                switchFragment(aiFragment);
-                return true;
-            } else if (id == R.id.nav_diary) {
-                switchFragment(diaryFragment);
+            } else if (id == R.id.nav_log) {
+                Intent intent = new Intent(MainActivity.this, LogReviewActivity.class);
+                startActivity(intent);
+                return false;
+            } else if (id == R.id.nav_activity) {
+                switchFragment(homeFragment);
                 return true;
             } else if (id == R.id.nav_profile) {
                 switchFragment(profileFragment);
@@ -107,7 +111,6 @@ public class MainActivity extends AppCompatActivity {
     }
 
     private void startBackgroundSyncService() {
-        // הפעלת שירות הרקע SonoraSyncService (עונה על סעיף 6.3 במחוון הבגרות)
         try {
             Intent serviceIntent = new Intent(this, SonoraSyncService.class);
             serviceIntent.setAction(SonoraSyncService.ACTION_SYNC_NOW);
@@ -121,6 +124,9 @@ public class MainActivity extends AppCompatActivity {
     protected void onResume() {
         super.onResume();
         checkUnreadNotifications();
+        if (activeFragment == homeFragment) {
+            homeFragment.loadData();
+        }
     }
 
     private void checkUnreadNotifications() {
@@ -135,7 +141,9 @@ public class MainActivity extends AppCompatActivity {
                     }
                 }
             }
-            badgeNotificationDot.setVisibility(hasUnread ? View.VISIBLE : View.GONE);
+            if (badgeNotificationDot != null) {
+                badgeNotificationDot.setVisibility(hasUnread ? View.VISIBLE : View.GONE);
+            }
         });
     }
 }

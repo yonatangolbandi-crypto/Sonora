@@ -42,9 +42,19 @@
             android:name=".activities.AuthActivity"
             android:exported="false" />
 
-        <!-- Music Detail View -->
+        <!-- Music Detail View (Album Detail) -->
         <activity
             android:name=".activities.MusicDetailActivity"
+            android:exported="false" />
+
+        <!-- Track Detail View -->
+        <activity
+            android:name=".activities.TrackDetailActivity"
+            android:exported="false" />
+
+        <!-- Log & Review Screen -->
+        <activity
+            android:name=".activities.LogReviewActivity"
             android:exported="false" />
 
         <!-- User Profile View -->
